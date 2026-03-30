@@ -141,4 +141,21 @@ public interface AccountsService {
      *         no está activa, el monto es inválido o el saldo es insuficiente.
      */
     Mono<Account> withdrawal(String id, BigDecimal amountWithdrawal, String description);
+
+    /**
+     * Realiza una transferencia entre dos cuentas, aplicando comisiones si corresponde.
+     *
+     * <p>Flujo: valida ambas cuentas → valida monto → calcula comisión → verifica saldo suficiente
+     * → actualiza saldos → persiste → registra transacciones en el transactions-service.</p>
+     *
+     * @param sourceAccountId ID de la cuenta origen.
+     * @param targetAccountId ID de la cuenta destino.
+     * @param amount          Monto a transferir (debe ser mayor que cero).
+     * @param description     Descripción opcional para el historial.
+     * @return {@code Mono<Account>} con la cuenta origen actualizada tras la transferencia.
+     * @throws com.nttdata.accounts_service.exception.BusinessRuleException si alguna cuenta
+     *         no está activa, el monto es inválido o el saldo es insuficiente.
+     */
+    Mono<Account> transfer(String sourceAccountId, String targetAccountId, BigDecimal amount, String description);
+
 }

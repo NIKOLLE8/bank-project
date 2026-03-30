@@ -30,4 +30,7 @@ public enum TransactionType {
 
     /** Pago de cuota de un producto de crédito. */
     CREDIT_PAYMENT,
+
+    /** Transferencia de dinero entre cuentas bancarias. */
+    TRANSFER,
 }

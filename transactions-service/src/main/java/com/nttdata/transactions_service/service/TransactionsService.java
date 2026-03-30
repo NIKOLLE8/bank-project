@@ -76,4 +76,5 @@ public interface TransactionsService {
      * @return {@link Flux} que emite las transacciones del tipo de producto indicado
      */
     Flux<Transaction> findByProductType(ProductType productType);
+    
 }
