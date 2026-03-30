@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: customers-service
+  config:
+    # Importa la configuración del servidor de configuración
+    import: "optional:configserver:http://localhost:9090"
+
+  # Configuración de Eureka Client
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9096/eureka/
+  instance:
+    prefer-ip-address: true

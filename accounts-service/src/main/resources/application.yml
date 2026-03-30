@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: accounts-service
+  config:
+    # Importa la configuración del servidor de configuración
+    import: "optional:configserver:http://localhost:9090"
+
+# Configuración de clientes
+clients:
+  customers:
+    base-url: http://CUSTOMERS-SERVICE
+  transactions:
+    base-url: http://TRANSACTIONS-SERVICE
+  credit-cards:
+    base-url: http://CREDITS-CARDS-SERVICE
+
+# Configuración de Eureka Client
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9096/eureka/
+  instance:
+    prefer-ip-address: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html

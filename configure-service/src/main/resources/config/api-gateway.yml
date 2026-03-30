@@ -1,0 +1,44 @@
+server:
+  port: 9097
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: customers-service
+          uri: lb://CUSTOMERS-SERVICE
+          predicates:
+            - Path=/api/customers/**
+
+        - id: accounts-service
+          uri: lb://ACCOUNTS-SERVICE
+          predicates:
+            - Path=/api/accounts/**
+
+        - id: credits-products-service
+          uri: lb://CREDITS-PRODUCTS-SERVICE
+          predicates:
+            - Path=/api/credits/**
+
+        - id: credits-cards-service
+          uri: lb://CREDITS-CARDS-SERVICE
+          predicates:
+            - Path=/api/credit-cards/**
+
+        - id: transactions-service
+          uri: lb://TRANSACTIONS-SERVICE
+          predicates:
+            - Path=/api/transactions/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9096/eureka/
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

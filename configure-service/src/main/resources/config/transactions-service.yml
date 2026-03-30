@@ -1,0 +1,16 @@
+server:
+  port: 9095
+
+spring:
+  application:
+    name: transactions-service
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: transactionsdb
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info

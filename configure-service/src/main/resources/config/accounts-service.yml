@@ -1,0 +1,55 @@
+server:
+  port: 9092
+
+spring:
+  #Nombre del servicio
+  application:
+    name: accounts-service
+  #Configuración de la base de datos
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: accountsdb
+
+#Configuración de los endpoints de Spring Boot Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        #Incluye los endpoints health, info
+        include: health, info
+
+#Configuración de Resilience4j
+resilience4j:
+  circuitbreaker:
+    instances:
+      customerService:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+      transactionService:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+      creditCardService:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+
+  timelimiter:
+    instances:
+      customerService:
+        timeoutDuration: 2s
+      transactionService:
+        timeoutDuration: 2s
+      creditCardService:
+        timeoutDuration: 2s
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html

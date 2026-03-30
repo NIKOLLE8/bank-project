@@ -1,0 +1,16 @@
+server:
+  port: 9091
+
+spring:
+  application:
+    name: customers-service
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: customersdb
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
